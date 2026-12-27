@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/live-chat-client/browser",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "http://livechat-demo.somee.com/api/:path*" },
+    { "source": "/hubs/:path*", "destination": "http://livechat-demo.somee.com/hubs/:path*" },
+    { "source": "/health", "destination": "http://livechat-demo.somee.com/health" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

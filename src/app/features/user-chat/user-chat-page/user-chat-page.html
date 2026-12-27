@@ -1,0 +1,151 @@
+<div class="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col sm:p-4 lg:py-6">
+  @switch (phase()) {
+    @case ('loading') {
+      <div
+        class="flex min-h-0 flex-1 flex-col gap-4 bg-surface p-6 sm:rounded-2xl sm:border sm:border-border sm:shadow-card"
+        aria-busy="true"
+        aria-label="Loading your chat"
+      >
+        <div class="flex items-center gap-3">
+          <lc-skeleton shape="circle" class="size-10" />
+          <div class="space-y-2">
+            <lc-skeleton class="w-32" />
+            <lc-skeleton class="w-48" />
+          </div>
+        </div>
+        <lc-skeleton shape="block" class="mt-auto h-11 w-full" />
+      </div>
+    }
+
+    @case ('error') {
+      <div class="grid flex-1 place-items-center p-6">
+        <lc-empty-state
+          title="We couldn't load your chat"
+          [headingLevel]="1"
+          description="Check your connection and try again."
+        >
+          <svg lucideMessagesSquare lcEmptyStateIcon [size]="24" />
+          <button lcButton variant="secondary" (click)="retry()">Try again</button>
+        </lc-empty-state>
+      </div>
+    }
+
+    @case ('landing') {
+      <section
+        class="flex flex-1 flex-col items-center justify-center px-6 py-10 text-center"
+        aria-labelledby="landing-title"
+      >
+        <div class="relative mb-6 animate-enter">
+          <span
+            class="grid size-16 place-items-center rounded-2xl border border-border bg-surface text-accent-text shadow-raised"
+          >
+            <svg lucideMessagesSquare [size]="28" />
+          </span>
+        </div>
+        <h1 id="landing-title" class="animate-enter text-2xl [animation-delay:60ms]">
+          {{ greeting() }}
+        </h1>
+        <p
+          class="mt-2 max-w-md animate-enter text-balance text-base text-fg-muted [animation-delay:120ms]"
+        >
+          Start a chat and a member of our support team will reply right here. You can send text,
+          images, documents and voice messages.
+        </p>
+
+        <p
+          class="mt-5 inline-flex animate-enter items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-sm text-fg-muted shadow-xs [animation-delay:180ms]"
+        >
+          <span
+            class="size-2 rounded-full"
+            [class]="supportOnline() ? 'bg-success' : 'border-2 border-fg-subtle'"
+            aria-hidden="true"
+          ></span>
+          {{ supportText() }}
+        </p>
+
+        <button
+          lcButton
+          size="lg"
+          class="mt-7 animate-enter [animation-delay:240ms]"
+          [loading]="starting()"
+          (click)="startChat()"
+        >
+          <svg lucideMessageSquarePlus />
+          Start chat
+        </button>
+      </section>
+    }
+
+    @case ('chat') {
+      @if (store(); as chat) {
+        <div
+          class="flex min-h-0 flex-1 animate-fade-in flex-col overflow-hidden bg-surface sm:rounded-2xl sm:border sm:border-border sm:shadow-card"
+        >
+          <lc-chat-panel
+            [store]="chat"
+            [peerName]="supportName"
+            [showSenderNames]="true"
+            [maxLength]="settings()?.maxUserMessageLength ?? null"
+            [maxVoiceSeconds]="settings()?.maxUserVoiceSeconds ?? null"
+            [maxFileSizeMb]="maxFileSizeMb()"
+          >
+            <header
+              lcChatPanelHeader
+              class="flex items-center gap-3 border-b border-border px-4 py-3 sm:px-5"
+            >
+              <lc-avatar
+                [name]="supportName"
+                [presence]="supportOnline() ? 'online' : 'offline'"
+                aria-hidden="true"
+              />
+              <div class="min-w-0 flex-1">
+                <h1 class="text-base">{{ supportName }}</h1>
+                <p
+                  class="truncate text-sm"
+                  [class]="supportOnline() ? 'text-success-text' : 'text-fg-muted'"
+                >
+                  {{ supportText() }}
+                </p>
+              </div>
+              @if (chat.isOpen()) {
+                <button
+                  lcButton
+                  variant="ghost"
+                  size="sm"
+                  [loading]="closing()"
+                  (click)="confirmClose()"
+                >
+                  End chat
+                </button>
+              }
+            </header>
+
+            @if (chat.isOpen() && chat.summary()?.inactivityWarningSentAt; as warnedAt) {
+              <lc-inactivity-banner
+                lcChatPanelNotice
+                [warningSentAt]="warnedAt"
+                [closeAfterSeconds]="settings()?.inactivityCloseSeconds ?? 0"
+              />
+            }
+
+            <div
+              lcChatPanelClosed
+              class="flex animate-enter flex-col items-center gap-3 border-t border-border bg-surface-subtle px-4 py-4 text-center sm:flex-row sm:text-left"
+            >
+              <span
+                class="grid size-9 shrink-0 place-items-center rounded-full bg-surface text-fg-muted shadow-xs"
+              >
+                <svg lucideLock />
+              </span>
+              <p class="flex-1 text-sm text-fg-muted">{{ closedText() }}</p>
+              <button lcButton #startNewChat [loading]="starting()" (click)="startChat()">
+                <svg lucideMessageSquarePlus />
+                Start a new chat
+              </button>
+            </div>
+          </lc-chat-panel>
+        </div>
+      }
+    }
+  }
+</div>

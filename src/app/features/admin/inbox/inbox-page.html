@@ -1,0 +1,271 @@
+<div class="flex min-h-0 flex-1">
+  <aside
+    class="min-h-0 w-full flex-col border-r border-border bg-surface md:flex md:w-80 lg:w-96"
+    [class.hidden]="activeId()"
+    [class.flex]="!activeId()"
+    aria-labelledby="inbox-title"
+  >
+    <div class="space-y-3 border-b border-border p-4">
+      <div class="flex items-center justify-between gap-2">
+        <h1 id="inbox-title" class="text-lg">Inbox</h1>
+        <div class="flex items-center gap-1">
+          @if (alerts.notificationAccess() === 'default') {
+            <button
+              lcIconButton
+              size="sm"
+              label="Turn on desktop notifications"
+              (click)="alerts.requestNotifications()"
+            >
+              <svg lucideBellRing />
+            </button>
+          }
+          <button
+            lcIconButton
+            size="sm"
+            [label]="alerts.muted() ? 'Turn message sound on' : 'Turn message sound off'"
+            [attr.aria-pressed]="alerts.muted()"
+            (click)="alerts.toggleMuted()"
+          >
+            @if (alerts.muted()) {
+              <svg lucideVolumeX />
+            } @else {
+              <svg lucideVolume2 />
+            }
+          </button>
+        </div>
+      </div>
+
+      <dl class="grid grid-cols-3 gap-2" aria-label="Inbox stats">
+        <div class="rounded-lg border border-border bg-surface-subtle px-2.5 py-2">
+          <dt class="flex items-center gap-1 text-xs text-fg-muted">
+            <svg lucideUsers [size]="12" /> Online
+          </dt>
+          <dd class="mt-0.5 text-lg font-semibold tabular-nums">
+            {{ inbox.stats()?.onlineCustomers ?? '–' }}
+          </dd>
+        </div>
+        <div class="rounded-lg border border-border bg-surface-subtle px-2.5 py-2">
+          <dt class="flex items-center gap-1 text-xs text-fg-muted">
+            <svg lucideMessagesSquare [size]="12" /> Open
+          </dt>
+          <dd class="mt-0.5 text-lg font-semibold tabular-nums">
+            {{ inbox.stats()?.openConversations ?? '–' }}
+          </dd>
+        </div>
+        <div class="rounded-lg border border-border bg-surface-subtle px-2.5 py-2">
+          <dt class="flex items-center gap-1 text-xs text-fg-muted">
+            <svg lucideInbox [size]="12" /> Unread
+          </dt>
+          <dd
+            class="mt-0.5 text-lg font-semibold tabular-nums"
+            [class.text-accent-text]="(inbox.stats()?.unreadMessages ?? 0) > 0"
+          >
+            {{ inbox.stats()?.unreadMessages ?? '–' }}
+          </dd>
+        </div>
+      </dl>
+
+      <div class="relative">
+        <svg
+          lucideSearch
+          class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle"
+        />
+        <input
+          #search
+          type="search"
+          class="block h-9 w-full rounded-md border border-border-control bg-surface pl-9 pr-16 text-lg text-fg transition-[border-color,box-shadow] duration-150 placeholder:text-fg-subtle hover:border-fg-subtle focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20 sm:text-base [&::-webkit-search-cancel-button]:hidden"
+          placeholder="Search name or email"
+          aria-label="Search conversations"
+          aria-keyshortcuts="Control+K Meta+K"
+          [maxLength]="searchMaxLength"
+          [value]="inbox.search()"
+          (input)="onSearch($event)"
+          (keydown.escape)="clearSearch()"
+        />
+        <div class="absolute inset-y-0 right-1.5 flex items-center">
+          @if (inbox.search()) {
+            <button lcIconButton size="sm" label="Clear search" (click)="clearSearch()">
+              <svg lucideX />
+            </button>
+          } @else {
+            <kbd
+              class="hidden rounded border border-border bg-surface-subtle px-1.5 py-0.5 font-sans text-xs text-fg-muted md:inline"
+              aria-hidden="true"
+              >⌘K</kbd
+            >
+          }
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 rounded-lg bg-surface-subtle p-1" role="group" aria-label="Show">
+        @for (tab of statusTabs; track tab.status) {
+          <button
+            type="button"
+            class="h-8 rounded-md text-sm font-medium transition-[background-color,color,box-shadow] duration-150"
+            [class]="
+              inbox.status() === tab.status
+                ? 'bg-surface text-fg shadow-xs'
+                : 'text-fg-muted hover:text-fg'
+            "
+            [attr.aria-pressed]="inbox.status() === tab.status"
+            (click)="setStatus(tab.status)"
+          >
+            {{ tab.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="min-h-0 flex-1 overflow-y-auto" (scroll)="onListScroll($event)">
+      @switch (inbox.state()) {
+        @case ('loading') {
+          <ul class="space-y-1 p-2" aria-busy="true" aria-label="Loading conversations">
+            @for (row of skeletonRows; track row) {
+              <li class="flex items-center gap-3 px-2.5 py-2.5">
+                <lc-skeleton shape="circle" class="size-10" />
+                <div class="flex-1 space-y-2">
+                  <lc-skeleton class="w-2/5" />
+                  <lc-skeleton class="w-4/5" />
+                </div>
+              </li>
+            }
+          </ul>
+        }
+        @case ('error') {
+          <div class="p-6">
+            <lc-empty-state
+              title="Conversations didn't load"
+              description="Check your connection and try again."
+            >
+              <svg lucideInbox lcEmptyStateIcon [size]="24" />
+              <button lcButton variant="secondary" (click)="inbox.reload()">Try again</button>
+            </lc-empty-state>
+          </div>
+        }
+        @default {
+          @if (inbox.items().length === 0) {
+            <div class="px-4 py-10">
+              @if (inbox.search()) {
+                <lc-empty-state
+                  title="No matches"
+                  [description]="'Nobody matches “' + inbox.search() + '”.'"
+                >
+                  <svg lucideSearch lcEmptyStateIcon [size]="24" />
+                </lc-empty-state>
+              } @else if (inbox.status() === 'Open') {
+                <lc-empty-state
+                  title="Your inbox is quiet"
+                  description="New chats from customers appear here as they start."
+                >
+                  <svg lucideInbox lcEmptyStateIcon [size]="24" />
+                </lc-empty-state>
+              } @else {
+                <lc-empty-state
+                  title="No closed chats yet"
+                  description="Chats show up here once they end."
+                >
+                  <svg lucideMessagesSquare lcEmptyStateIcon [size]="24" />
+                </lc-empty-state>
+              }
+            </div>
+          } @else {
+            <ul class="space-y-0.5 p-2" aria-label="Conversations">
+              @for (conversation of inbox.items(); track conversation.id) {
+                <li class="animate-enter">
+                  <a
+                    [routerLink]="[]"
+                    [queryParams]="{ chat: conversation.id }"
+                    class="block rounded-lg px-2.5 py-2.5 transition-colors duration-150 hover:bg-surface-hover"
+                    [class.bg-accent-soft]="activeId() === conversation.id"
+                    [attr.aria-current]="activeId() === conversation.id ? 'true' : null"
+                  >
+                    <lc-conversation-list-item [conversation]="conversation" />
+                  </a>
+                </li>
+              }
+            </ul>
+            @if (inbox.loadingMore()) {
+              <div class="flex justify-center pb-4">
+                <lc-spinner class="text-fg-subtle" />
+              </div>
+            }
+          }
+        }
+      }
+    </div>
+  </aside>
+
+  <section
+    class="min-h-0 min-w-0 flex-1 flex-col bg-canvas md:flex"
+    [class.hidden]="!activeId()"
+    [class.flex]="activeId()"
+    aria-label="Open chats"
+  >
+    @if (chatTabs.tabs().length > 0) {
+      <nav class="shrink-0 border-b border-border bg-surface" aria-label="Open chat tabs">
+        <ul class="flex gap-1 overflow-x-auto px-2 pt-2">
+          @for (tab of chatTabs.tabs(); track tab.conversationId) {
+            @let summary = tab.summary();
+            <li
+              class="group relative flex shrink-0 items-center rounded-t-lg border border-b-0 transition-colors duration-150"
+              [class]="
+                activeId() === tab.conversationId
+                  ? 'border-border bg-canvas'
+                  : 'border-transparent hover:bg-surface-hover'
+              "
+            >
+              <a
+                [routerLink]="[]"
+                [queryParams]="{ chat: tab.conversationId }"
+                class="flex max-w-48 items-center gap-2 py-2 pl-3 pr-1 text-sm"
+                [attr.aria-current]="activeId() === tab.conversationId ? 'page' : null"
+              >
+                <lc-avatar
+                  [name]="summary?.customer?.fullName ?? 'Customer'"
+                  size="xs"
+                  [presence]="summary?.customer?.isOnline ? 'online' : 'offline'"
+                  aria-hidden="true"
+                />
+                <span class="truncate font-medium">{{ summary?.customer?.fullName ?? '…' }}</span>
+                @if ((summary?.unreadCount ?? 0) > 0) {
+                  <span class="size-2 shrink-0 animate-scale-in rounded-full bg-accent"></span>
+                  <span class="sr-only">, unread messages</span>
+                }
+              </a>
+              <button
+                lcIconButton
+                size="sm"
+                class="mr-1 size-6"
+                [label]="'Close tab ' + (summary?.customer?.fullName ?? '')"
+                (click)="chatTabs.close(tab.conversationId)"
+              >
+                <svg lucideX [size]="14" />
+              </button>
+            </li>
+          }
+        </ul>
+      </nav>
+    }
+
+    @if (paneStores().length > 0) {
+      <div class="flex min-h-0 flex-1 divide-x divide-border">
+        @for (store of paneStores(); track store.conversationId) {
+          <lc-agent-chat-pane
+            class="animate-fade-in"
+            [store]="store"
+            (back)="chatTabs.showList()"
+          />
+        }
+      </div>
+    } @else {
+      <div class="grid flex-1 place-items-center p-6">
+        <lc-empty-state
+          title="Pick a conversation"
+          description="Choose a chat from the list. Open several and switch between them with the tabs; on wide screens two sit side by side."
+        >
+          <svg lucideMessagesSquare lcEmptyStateIcon [size]="24" />
+        </lc-empty-state>
+      </div>
+    }
+  </section>
+</div>

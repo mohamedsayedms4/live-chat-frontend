@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Live Chat</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Real-time customer support chat." />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var stored = localStorage.getItem('lc.theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+        } catch (error) {}
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <lc-root>
+      <div class="grid min-h-dvh place-items-center" role="status">
+        <span
+          class="size-6 animate-spin rounded-full border-2 border-border border-t-accent"
+          aria-hidden="true"
+        ></span>
+        <span class="sr-only">Loading Live Chat</span>
+      </div>
+    </lc-root>
+  </body>
+</html>

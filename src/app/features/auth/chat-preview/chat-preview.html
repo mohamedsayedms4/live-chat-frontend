@@ -1,0 +1,46 @@
+<div
+  class="overflow-hidden rounded-2xl border border-border bg-surface/70 shadow-overlay backdrop-blur-xl"
+>
+  <div class="flex items-center gap-3 border-b border-border px-4 py-3">
+    <lc-avatar name="Support Agent" size="sm" presence="online" />
+    <div class="min-w-0">
+      <p class="text-sm font-medium">Support Agent</p>
+      <p class="text-xs text-success-text">Online · replies in minutes</p>
+    </div>
+  </div>
+
+  <div class="space-y-3 px-4 py-5">
+    <div class="flex animate-enter justify-end [animation-delay:200ms]">
+      <div class="max-w-[78%]">
+        <p class="rounded-2xl rounded-br-md bg-accent px-3.5 py-2 text-sm text-accent-fg">
+          Hi! My order hasn't arrived yet.
+        </p>
+        <p class="mt-1 flex items-center justify-end gap-1 text-xs text-fg-subtle">
+          10:42 <svg lucideCheckCheck class="text-accent-text" [size]="14" />
+        </p>
+      </div>
+    </div>
+
+    <div class="flex animate-enter items-end gap-2 [animation-delay:700ms]">
+      <lc-avatar name="Support Agent" size="xs" />
+      <p
+        class="max-w-[78%] rounded-2xl rounded-bl-md bg-surface-subtle px-3.5 py-2 text-sm text-fg"
+      >
+        Sorry about that! Let me check the tracking for you.
+      </p>
+    </div>
+
+    <div class="flex animate-enter items-end gap-2 [animation-delay:1200ms]">
+      <lc-avatar name="Support Agent" size="xs" />
+      <div class="flex gap-1 rounded-2xl rounded-bl-md bg-surface-subtle px-3.5 py-3">
+        <span class="size-1.5 animate-typing rounded-full bg-fg-subtle"></span>
+        <span
+          class="size-1.5 animate-typing rounded-full bg-fg-subtle [animation-delay:150ms]"
+        ></span>
+        <span
+          class="size-1.5 animate-typing rounded-full bg-fg-subtle [animation-delay:300ms]"
+        ></span>
+      </div>
+    </div>
+  </div>
+</div>

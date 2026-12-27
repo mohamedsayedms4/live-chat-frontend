@@ -1,0 +1,121 @@
+/*
+ * Design tokens. Components never use raw colours: they use the Tailwind
+ * utilities mapped to these variables in styles.css, so a [data-theme]
+ * attribute on any element re-themes everything inside it.
+ */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --lc-canvas: #f7f8fa;
+  --lc-surface: #ffffff;
+  --lc-surface-subtle: #f1f3f6;
+  --lc-surface-raised: #ffffff;
+  --lc-border: #e4e7ec;
+  --lc-border-strong: #d0d5dd;
+  --lc-border-control: #878f9c;
+  --lc-surface-hover: #eef0f4;
+
+  --lc-fg: #0f1218;
+  --lc-fg-muted: #5b6472;
+  --lc-fg-subtle: #636b78;
+  --lc-fg-faint: #9aa3b0;
+
+  --lc-accent: #5b5bd6;
+  --lc-accent-hover: #4c4cc4;
+  --lc-accent-fg: #ffffff;
+  --lc-accent-text: #4f4fc4;
+  --lc-accent-soft: #eeeefc;
+
+  --lc-success: #1f9d63;
+  --lc-success-text: #13794f;
+  --lc-success-soft: #e6f6ee;
+  --lc-warning: #d48a0e;
+  --lc-warning-text: #8a5a00;
+  --lc-warning-soft: #fdf3e1;
+  --lc-danger: #c93550;
+  --lc-danger-hover: #b32d46;
+  --lc-danger-fg: #ffffff;
+  --lc-danger-text: #b4233f;
+  --lc-danger-soft: #fdecef;
+
+  --lc-avatar-1: #e8e8fb;
+  --lc-avatar-1-fg: #4343b5;
+  --lc-avatar-2: #dcf3ee;
+  --lc-avatar-2-fg: #0f6e62;
+  --lc-avatar-3: #fbefd9;
+  --lc-avatar-3-fg: #875400;
+  --lc-avatar-4: #fbe4e9;
+  --lc-avatar-4-fg: #a72d47;
+  --lc-avatar-5: #dff0fa;
+  --lc-avatar-5-fg: #1b5c86;
+  --lc-avatar-6: #efe6fa;
+  --lc-avatar-6-fg: #6a3d9e;
+
+  --lc-skeleton: #eceef2;
+  --lc-skeleton-highlight: #f7f8fa;
+  --lc-backdrop: rgb(15 18 24 / 0.32);
+
+  --lc-shadow-xs: 0 1px 2px rgb(16 24 40 / 0.04);
+  --lc-shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.03);
+  --lc-shadow-raised: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 12px -2px rgb(16 24 40 / 0.08);
+  --lc-shadow-overlay: 0 2px 4px rgb(16 24 40 / 0.04), 0 12px 32px -6px rgb(16 24 40 / 0.18);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --lc-canvas: #0b0d12;
+  --lc-surface: #12151c;
+  --lc-surface-subtle: #191d26;
+  --lc-surface-raised: #1b1f29;
+  --lc-border: #252a35;
+  --lc-border-strong: #343a47;
+  --lc-border-control: #626a7a;
+  --lc-surface-hover: #252a36;
+
+  --lc-fg: #e8eaee;
+  --lc-fg-muted: #a3aab6;
+  --lc-fg-subtle: #858d9a;
+  --lc-fg-faint: #5a6170;
+
+  --lc-accent: #6363e0;
+  --lc-accent-hover: #5656d8;
+  --lc-accent-fg: #ffffff;
+  --lc-accent-text: #a5a5f7;
+  --lc-accent-soft: rgb(124 124 240 / 0.14);
+
+  --lc-success: #34c084;
+  --lc-success-text: #5fd6a0;
+  --lc-success-soft: rgb(52 192 132 / 0.14);
+  --lc-warning: #f0b44c;
+  --lc-warning-text: #f5c673;
+  --lc-warning-soft: rgb(240 180 76 / 0.14);
+  --lc-danger: #c93550;
+  --lc-danger-hover: #b8324c;
+  --lc-danger-fg: #ffffff;
+  --lc-danger-text: #f2879a;
+  --lc-danger-soft: rgb(242 135 154 / 0.12);
+
+  --lc-avatar-1: #25264a;
+  --lc-avatar-1-fg: #b8b8f8;
+  --lc-avatar-2: #12332e;
+  --lc-avatar-2-fg: #6fd6c3;
+  --lc-avatar-3: #3a2c12;
+  --lc-avatar-3-fg: #f3c77a;
+  --lc-avatar-4: #3d1c25;
+  --lc-avatar-4-fg: #f4a3b4;
+  --lc-avatar-5: #142c3d;
+  --lc-avatar-5-fg: #8ccaf0;
+  --lc-avatar-6: #2d1f42;
+  --lc-avatar-6-fg: #cdb0f2;
+
+  --lc-skeleton: #1a1e27;
+  --lc-skeleton-highlight: #242a35;
+  --lc-backdrop: rgb(0 0 0 / 0.56);
+
+  --lc-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.24);
+  --lc-shadow-card: 0 1px 2px rgb(0 0 0 / 0.24);
+  --lc-shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.03), 0 6px 16px -4px rgb(0 0 0 / 0.5);
+  --lc-shadow-overlay: 0 0 0 1px rgb(255 255 255 / 0.05), 0 16px 40px -8px rgb(0 0 0 / 0.64);
+}

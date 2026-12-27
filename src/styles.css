@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+@import './styles/base.css';
+
+@theme {
+  --color-*: initial;
+  --shadow-*: initial;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.5rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.125rem;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  --animate-enter: lc-enter 200ms var(--ease-out) both;
+  --animate-leave: lc-leave 150ms var(--ease-in) both;
+  --animate-fade-in: lc-fade-in 150ms var(--ease-out) both;
+  --animate-scale-in: lc-scale-in 180ms var(--ease-out) both;
+  --animate-shimmer: lc-shimmer 1.4s ease-in-out infinite;
+  --animate-typing: lc-typing 1.2s ease-in-out infinite;
+
+  @keyframes lc-enter {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  @keyframes lc-leave {
+    to {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+  }
+
+  @keyframes lc-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes lc-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+
+  @keyframes lc-typing {
+    0%,
+    60%,
+    100% {
+      opacity: 0.35;
+      transform: translateY(0);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
+
+  @keyframes lc-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--lc-canvas);
+  --color-surface: var(--lc-surface);
+  --color-surface-subtle: var(--lc-surface-subtle);
+  --color-surface-raised: var(--lc-surface-raised);
+  --color-surface-hover: var(--lc-surface-hover);
+  --color-border: var(--lc-border);
+  --color-border-strong: var(--lc-border-strong);
+  --color-border-control: var(--lc-border-control);
+
+  --color-fg: var(--lc-fg);
+  --color-fg-muted: var(--lc-fg-muted);
+  --color-fg-subtle: var(--lc-fg-subtle);
+  --color-fg-faint: var(--lc-fg-faint);
+
+  --color-accent: var(--lc-accent);
+  --color-accent-hover: var(--lc-accent-hover);
+  --color-accent-fg: var(--lc-accent-fg);
+  --color-accent-text: var(--lc-accent-text);
+  --color-accent-soft: var(--lc-accent-soft);
+
+  --color-success: var(--lc-success);
+  --color-success-text: var(--lc-success-text);
+  --color-success-soft: var(--lc-success-soft);
+  --color-warning: var(--lc-warning);
+  --color-warning-text: var(--lc-warning-text);
+  --color-warning-soft: var(--lc-warning-soft);
+  --color-danger: var(--lc-danger);
+  --color-danger-hover: var(--lc-danger-hover);
+  --color-danger-fg: var(--lc-danger-fg);
+  --color-danger-text: var(--lc-danger-text);
+  --color-danger-soft: var(--lc-danger-soft);
+
+  --color-avatar-1: var(--lc-avatar-1);
+  --color-avatar-1-fg: var(--lc-avatar-1-fg);
+  --color-avatar-2: var(--lc-avatar-2);
+  --color-avatar-2-fg: var(--lc-avatar-2-fg);
+  --color-avatar-3: var(--lc-avatar-3);
+  --color-avatar-3-fg: var(--lc-avatar-3-fg);
+  --color-avatar-4: var(--lc-avatar-4);
+  --color-avatar-4-fg: var(--lc-avatar-4-fg);
+  --color-avatar-5: var(--lc-avatar-5);
+  --color-avatar-5-fg: var(--lc-avatar-5-fg);
+  --color-avatar-6: var(--lc-avatar-6);
+  --color-avatar-6-fg: var(--lc-avatar-6-fg);
+
+  --shadow-xs: var(--lc-shadow-xs);
+  --shadow-card: var(--lc-shadow-card);
+  --shadow-raised: var(--lc-shadow-raised);
+  --shadow-overlay: var(--lc-shadow-overlay);
+}

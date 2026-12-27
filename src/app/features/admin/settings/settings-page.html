@@ -1,0 +1,96 @@
+<div class="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+  <header class="mb-6">
+    <h1 class="text-2xl">Chat settings</h1>
+    <p class="mt-1 text-base text-fg-muted">
+      Changes apply to every conversation as soon as you save, without anyone reloading.
+    </p>
+  </header>
+
+  @switch (state()) {
+    @case ('loading') {
+      <div class="space-y-4" aria-busy="true" aria-label="Loading settings">
+        @for (group of groups; track group.title) {
+          <div class="space-y-4 rounded-xl border border-border bg-surface p-6 shadow-card">
+            <lc-skeleton class="w-40" />
+            <lc-skeleton shape="block" class="h-10 w-full" />
+            <lc-skeleton shape="block" class="h-10 w-full" />
+          </div>
+        }
+      </div>
+    }
+    @case ('error') {
+      <lc-alert tone="danger" title="Settings didn't load">
+        <p>Check your connection and try again.</p>
+        <button lcButton variant="secondary" size="sm" class="mt-3" (click)="load()">
+          Try again
+        </button>
+      </lc-alert>
+    }
+    @default {
+      <form #formElement [formGroup]="form" (ngSubmit)="save()" novalidate class="space-y-5">
+        @if (changedElsewhere()) {
+          <lc-alert tone="info" title="Another agent changed these settings">
+            <p>Saving will overwrite their change.</p>
+            <button lcButton variant="secondary" size="sm" class="mt-3" (click)="load()">
+              Load their values
+            </button>
+          </lc-alert>
+        }
+
+        @for (group of groups; track group.title) {
+          <section
+            class="animate-enter rounded-xl border border-border bg-surface shadow-card"
+            [attr.aria-labelledby]="'settings-' + $index"
+          >
+            <div class="border-b border-border px-5 py-4 sm:px-6">
+              <h2 [id]="'settings-' + $index" class="text-lg">{{ group.title }}</h2>
+              <p class="mt-0.5 text-sm text-fg-muted">{{ group.description }}</p>
+            </div>
+            <div class="grid gap-x-6 gap-y-2 px-5 py-5 sm:grid-cols-2 sm:px-6">
+              @for (field of group.fields; track field.name) {
+                <lc-form-field
+                  [label]="field.label + ' (' + field.unit + ')'"
+                  [hint]="
+                    field.hint +
+                    ' ' +
+                    ranges[field.name].min +
+                    '–' +
+                    ranges[field.name].max +
+                    ' ' +
+                    field.unit +
+                    '.'
+                  "
+                  [errorMessages]="messagesFor(field.name)"
+                >
+                  <input
+                    lcInput
+                    type="number"
+                    inputmode="numeric"
+                    step="1"
+                    [min]="ranges[field.name].min"
+                    [max]="ranges[field.name].max"
+                    [formControlName]="field.name"
+                  />
+                </lc-form-field>
+              }
+            </div>
+          </section>
+        }
+
+        <div class="flex items-center justify-end gap-2">
+          <button
+            lcButton
+            variant="secondary"
+            [disabled]="!form.dirty || saving()"
+            (click)="load()"
+          >
+            Discard changes
+          </button>
+          <button lcButton type="submit" [loading]="saving()" [disabled]="!form.dirty">
+            Save settings
+          </button>
+        </div>
+      </form>
+    }
+  }
+</div>

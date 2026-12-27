@@ -1,0 +1,52 @@
+<div class="animate-enter">
+  <h1 class="text-2xl">Welcome back</h1>
+  <p class="mt-1.5 text-base text-fg-muted">Sign in to continue your conversations.</p>
+</div>
+
+@if (formError(); as message) {
+  <lc-alert tone="danger" class="mt-6" animate.enter="animate-enter">{{ message }}</lc-alert>
+}
+
+<form
+  #formElement
+  class="mt-7 animate-enter space-y-2 [animation-delay:60ms]"
+  novalidate
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+>
+  <lc-form-field label="Email">
+    <input
+      lcInput
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      placeholder="you@company.com"
+    />
+  </lc-form-field>
+
+  <lc-form-field label="Password">
+    <input
+      lcInput
+      #passwordInput
+      type="password"
+      formControlName="password"
+      autocomplete="current-password"
+      placeholder="Your password"
+    />
+    <lc-password-toggle lcFieldSuffix [for]="passwordInput" />
+  </lc-form-field>
+
+  <button lcButton type="submit" size="lg" class="mt-2" block [loading]="submitting()">
+    Sign in
+  </button>
+</form>
+
+<p class="mt-8 animate-enter text-center text-base text-fg-muted [animation-delay:120ms]">
+  New here?
+  <a
+    class="font-medium text-accent-text underline-offset-4 hover:underline"
+    [routerLink]="registerPath"
+  >
+    Create an account
+  </a>
+</p>

@@ -1,0 +1,293 @@
+<header class="sticky top-0 z-20 border-b border-border bg-surface/80 backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
+    <a class="rounded-md" aria-label="Live Chat home" [routerLink]="homePath"><lc-logo /></a>
+    <span class="hidden h-5 w-px bg-border sm:block"></span>
+    <span class="hidden text-sm font-medium text-fg-muted sm:block">Design system</span>
+    <span class="flex-1"></span>
+    <lc-theme-switcher />
+  </div>
+</header>
+
+<main class="mx-auto max-w-7xl space-y-16 px-4 py-10 sm:px-6 sm:py-14">
+  <section class="max-w-2xl animate-enter">
+    <h1 class="text-3xl tracking-[-0.025em]">Design system</h1>
+    <p class="mt-3 text-lg text-fg-muted">
+      Calm and precise: neutral surfaces, hairline borders and a single Iris accent. Every component
+      reads its colours from theme tokens, so each preview below renders the same markup in light
+      and dark.
+    </p>
+  </section>
+
+  <lc-theme-preview
+    title="Colour"
+    description="Neutral surfaces carry the content; the accent is reserved for primary actions, focus, your own messages and read receipts."
+  >
+    <ng-template>
+      <div class="space-y-5">
+        <div class="grid grid-cols-4 gap-3 sm:grid-cols-8">
+          @for (swatch of surfaces; track swatch.name) {
+            <div class="min-w-0">
+              <div class="h-12 rounded-lg border border-border" [class]="swatch.className"></div>
+              <p class="mt-1.5 truncate text-xs text-fg-muted">{{ swatch.name }}</p>
+            </div>
+          }
+        </div>
+        <div class="grid grid-cols-4 gap-3 sm:grid-cols-8">
+          @for (swatch of accents; track swatch.name) {
+            <div class="min-w-0">
+              <div class="h-12 rounded-lg border border-border" [class]="swatch.className"></div>
+              <p class="mt-1.5 truncate text-xs text-fg-muted">{{ swatch.name }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </ng-template>
+  </lc-theme-preview>
+
+  <lc-theme-preview
+    title="Typography, radius and depth"
+    description="Inter with a 14px base for dense, readable UI. Flat by default; shadows only lift floating layers."
+  >
+    <ng-template>
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-[minmax(0,1fr)_auto]">
+        <div class="space-y-2.5">
+          @for (step of typeScale; track step.label) {
+            <div class="flex items-baseline gap-4">
+              <span class="w-16 shrink-0 text-xs tabular-nums text-fg-subtle">{{
+                step.label
+              }}</span>
+              <span class="truncate" [class]="step.className">How can we help today?</span>
+            </div>
+          }
+        </div>
+        <div class="flex flex-wrap items-start gap-3 sm:w-48">
+          <div
+            class="grid size-20 place-items-center rounded-md border border-border bg-surface text-xs text-fg-muted"
+          >
+            8 · md
+          </div>
+          <div
+            class="grid size-20 place-items-center rounded-lg border border-border bg-surface text-xs text-fg-muted shadow-card"
+          >
+            12 · card
+          </div>
+          <div
+            class="grid size-20 place-items-center rounded-2xl rounded-br-md bg-accent text-xs text-accent-fg"
+          >
+            18 · bubble
+          </div>
+          <div
+            class="grid size-20 place-items-center rounded-lg border border-border bg-surface-raised text-xs text-fg-muted shadow-overlay"
+          >
+            overlay
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </lc-theme-preview>
+
+  <lc-theme-preview
+    title="Buttons"
+    description="One primary action per view. Loading keeps the button's width so layouts never jump."
+  >
+    <ng-template>
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button lcButton>Start chat</button>
+          <button lcButton variant="secondary">Cancel</button>
+          <button lcButton variant="ghost">Skip</button>
+          <button lcButton variant="danger">Close chat</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button lcButton size="sm">Small</button>
+          <button lcButton>Medium</button>
+          <button lcButton size="lg">Large</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button lcButton><svg lucideSend />Send</button>
+          <button lcButton variant="secondary">Continue<svg lucideArrowRight /></button>
+          <button lcButton loading>Saving</button>
+          <button lcButton variant="secondary" disabled>Disabled</button>
+        </div>
+      </div>
+    </ng-template>
+  </lc-theme-preview>
+
+  <lc-theme-preview
+    title="Icon buttons and tooltips"
+    description="Icon-only buttons always carry a label, used as both the accessible name and the tooltip."
+  >
+    <ng-template>
+      <div class="flex flex-wrap items-center gap-6">
+        <div class="flex items-center gap-1.5">
+          <button lcIconButton label="Search conversations"><svg lucideSearch /></button>
+          <button lcIconButton label="Notifications" tooltipPosition="bottom">
+            <svg lucideBell />
+          </button>
+          <button lcIconButton label="Settings" tooltipPosition="right">
+            <svg lucideSettings />
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button lcIconButton variant="outline" label="New conversation">
+            <svg lucidePlus />
+          </button>
+          <button lcIconButton variant="solid" label="Send message"><svg lucideSend /></button>
+          <button lcIconButton variant="solid" size="lg" label="Send message">
+            <svg lucideSend />
+          </button>
+        </div>
+        <span
+          class="text-sm text-fg-muted underline decoration-dotted underline-offset-4"
+          tabindex="0"
+          lcTooltip="Tooltips work on any element and on keyboard focus"
+          >Hover or focus me</span
+        >
+      </div>
+    </ng-template>
+  </lc-theme-preview>
+
+  <lc-theme-preview
+    title="Inputs"
+    description="Labels sit above fields, errors replace hints in place, and counters warn at 90% before blocking."
+  >
+    <ng-template>
+      <form class="grid gap-x-5 gap-y-1 sm:grid-cols-2" [formGroup]="form">
+        <lc-form-field label="Full name" hint="As it should appear to the support team.">
+          <input lcInput formControlName="name" placeholder="Sara Ali" />
+        </lc-form-field>
+        <lc-form-field label="Email">
+          <input lcInput type="email" formControlName="email" />
+        </lc-form-field>
+        <lc-form-field label="Assigned agent">
+          <input lcInput formControlName="readonly" />
+        </lc-form-field>
+        <lc-form-field label="Password">
+          <input lcInput #demoPassword type="password" formControlName="password" />
+          <lc-password-toggle lcFieldSuffix [for]="demoPassword" />
+        </lc-form-field>
+        <lc-form-field label="Message" class="sm:col-span-2">
+          <textarea lcInput rows="3" formControlName="message"></textarea>
+          <lc-char-counter lcFieldCounter [count]="messageLength()" [max]="messageLimit" />
+        </lc-form-field>
+      </form>
+    </ng-template>
+  </lc-theme-preview>
+
+  <lc-theme-preview
+    title="Avatars and badges"
+    description="Initials get a stable tone per name. The presence dot is the only green on the screen."
+  >
+    <ng-template>
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-end gap-4">
+          <lc-avatar name="Sara Ali" size="xs" />
+          <lc-avatar name="Sara Ali" size="sm" presence="online" />
+          <lc-avatar name="Omar Hassan" presence="offline" />
+          <lc-avatar name="Lina Haddad" size="lg" presence="online" />
+          <span class="mx-1 h-8 w-px bg-border"></span>
+          <div class="flex -space-x-2">
+            @for (person of people; track person) {
+              <lc-avatar class="rounded-full ring-2 ring-canvas" size="sm" [name]="person" />
+            }
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <lc-badge>Closed</lc-badge>
+          <lc-badge tone="accent">Support agent</lc-badge>
+          <lc-badge tone="success" dot>Online</lc-badge>
+          <lc-badge tone="warning" dot>Closing soon</lc-badge>
+          <lc-badge tone="danger">Failed</lc-badge>
+          <lc-badge tone="accent" appearance="solid">3</lc-badge>
+          <lc-badge tone="danger" appearance="solid">12</lc-badge>
+          <lc-badge tone="neutral" appearance="solid">99+</lc-badge>
+        </div>
+      </div>
+    </ng-template>
+  </lc-theme-preview>
+
+  <lc-theme-preview title="Cards and alerts">
+    <ng-template>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <lc-card>
+          <p class="text-sm text-fg-muted">Open chats</p>
+          <p class="mt-1 text-2xl font-semibold tabular-nums">12</p>
+          <p class="mt-2 text-sm text-success-text">+3 in the last hour</p>
+        </lc-card>
+        <lc-card interactive>
+          <div class="flex items-center gap-3">
+            <lc-avatar name="Sara Ali" presence="online" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <p class="truncate font-medium">Sara Ali</p>
+                <span class="text-xs text-fg-subtle">2m</span>
+              </div>
+              <p class="truncate text-sm text-fg-muted">
+                My order hasn't arrived yet, can you check?
+              </p>
+            </div>
+          </div>
+        </lc-card>
+        <lc-alert class="sm:col-span-2"
+          >You're viewing a closed conversation. It's read-only.</lc-alert
+        >
+        <lc-alert tone="success">Your settings were saved.</lc-alert>
+        <lc-alert tone="warning" title="Closing soon"
+          >Reply within 0:42 to keep this chat open.</lc-alert
+        >
+        <lc-alert tone="danger" class="sm:col-span-2">The email or password is incorrect.</lc-alert>
+      </div>
+    </ng-template>
+  </lc-theme-preview>
+
+  <lc-theme-preview
+    title="Dialogs and toasts"
+    description="Overlays render above the app in the global theme. Esc closes dialogs; focus returns to the trigger."
+  >
+    <ng-template>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button lcButton variant="danger" (click)="openConfirm()">Close conversation…</button>
+        <span class="mx-1 h-6 w-px bg-border"></span>
+        <button lcButton variant="secondary" (click)="showToast('info')">Info toast</button>
+        <button lcButton variant="secondary" (click)="showToast('success')">Success</button>
+        <button lcButton variant="secondary" (click)="showToast('warning')">Warning</button>
+        <button lcButton variant="secondary" (click)="showToast('danger')">Error</button>
+      </div>
+    </ng-template>
+  </lc-theme-preview>
+
+  <lc-theme-preview
+    title="Skeletons and empty states"
+    description="Skeletons mirror the real layout so content lands without shifting."
+  >
+    <ng-template>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div class="space-y-4 rounded-xl border border-border bg-surface p-4" aria-busy="true">
+          <span class="sr-only">Loading conversations</span>
+          @for (row of [1, 2, 3]; track row) {
+            <div class="flex items-center gap-3">
+              <lc-skeleton shape="circle" class="size-10" />
+              <div class="flex-1 space-y-2">
+                <lc-skeleton class="w-1/3" />
+                <lc-skeleton class="w-4/5" />
+              </div>
+            </div>
+          }
+        </div>
+        <div
+          class="grid place-items-center rounded-xl border border-dashed border-border-strong py-8"
+        >
+          <lc-empty-state
+            title="No conversations yet"
+            description="When customers start a chat, it shows up here instantly."
+          >
+            <svg lucideInbox lcEmptyStateIcon [size]="24" />
+            <button lcButton size="sm" variant="secondary">
+              <svg lucideMessagesSquare />Open a test chat
+            </button>
+          </lc-empty-state>
+        </div>
+      </div>
+    </ng-template>
+  </lc-theme-preview>
+</main>

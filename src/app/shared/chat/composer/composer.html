@@ -1,0 +1,143 @@
+@if (tray().length > 0) {
+  <ul class="mb-1 flex gap-2.5 overflow-x-auto pb-1.5 pr-2 pt-2" aria-label="Files to send">
+    @for (item of tray(); track item.id) {
+      <li class="relative shrink-0 animate-scale-in">
+        @if (item.previewUrl; as preview) {
+          <img
+            [src]="preview"
+            [alt]="item.file.name"
+            class="size-16 rounded-lg object-cover ring-1 ring-border"
+          />
+        } @else {
+          <div
+            class="flex h-16 w-48 items-center gap-2.5 rounded-lg bg-surface-subtle px-2.5 ring-1 ring-inset ring-border"
+          >
+            <span
+              class="grid size-9 shrink-0 place-items-center rounded-md bg-surface text-accent-text shadow-xs"
+            >
+              <svg lucideFileText [size]="18" />
+            </span>
+            <div class="min-w-0">
+              <p class="truncate text-sm font-medium" [title]="item.file.name">
+                {{ item.file.name }}
+              </p>
+              <p class="text-xs text-fg-muted">{{ fileSize(item.file) }}</p>
+            </div>
+          </div>
+        }
+        <button
+          type="button"
+          class="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-fg text-canvas shadow-raised transition-transform duration-150 hover:scale-110"
+          [attr.aria-label]="'Remove ' + item.file.name"
+          (click)="removeFromTray(item)"
+        >
+          <svg lucideX [size]="12" />
+        </button>
+      </li>
+    }
+  </ul>
+}
+
+<div class="flex items-end gap-1.5 sm:gap-2" (keydown)="onRecordingKeydown($event)">
+  @if (isRecording()) {
+    <button lcIconButton label="Cancel recording" class="mb-0.5" (click)="cancelRecording()">
+      <svg lucideTrash2 />
+    </button>
+    <div
+      class="flex h-11 min-w-0 flex-1 animate-fade-in items-center gap-3 rounded-xl bg-surface-subtle px-3.5"
+      role="status"
+    >
+      <span
+        class="size-2.5 shrink-0 animate-pulse rounded-full bg-danger"
+        aria-hidden="true"
+      ></span>
+      <span class="w-10 shrink-0 text-sm font-medium tabular-nums">{{ elapsedLabel() }}</span>
+      <span class="sr-only">Recording</span>
+      <div class="flex h-6 min-w-0 flex-1 items-center justify-between" aria-hidden="true">
+        @for (level of recordingLevels(); track $index) {
+          <span
+            class="w-[3px] rounded-full bg-accent transition-[height] duration-100"
+            [style.height.%]="12 + level * 88"
+          ></span>
+        }
+      </div>
+      @if (remainingSeconds(); as remaining) {
+        <span
+          class="shrink-0 text-xs tabular-nums"
+          [class]="remainingWarning() ? 'font-medium text-warning-text' : 'text-fg-muted'"
+          >{{ remaining }}s left</span
+        >
+      }
+      <span class="hidden shrink-0 text-xs text-fg-subtle lg:inline">Slide left to cancel</span>
+    </div>
+  } @else {
+    <button lcIconButton label="Attach files" class="mb-0.5" (click)="filePicker.click()">
+      <svg lucidePaperclip />
+    </button>
+    <input
+      #filePicker
+      type="file"
+      class="hidden"
+      multiple
+      [accept]="accept"
+      (change)="onPicked(filePicker)"
+    />
+    <textarea
+      #textarea
+      rows="1"
+      class="block max-h-40 min-h-11 min-w-0 flex-1 resize-none rounded-xl border border-border-control bg-surface px-3.5 py-2.5 text-lg leading-snug text-fg transition-[border-color,box-shadow] duration-150 placeholder:text-fg-subtle hover:border-fg-subtle focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20 sm:text-base"
+      [class.border-danger]="overLimit()"
+      [placeholder]="placeholder()"
+      aria-label="Message"
+      [attr.aria-invalid]="overLimit() || null"
+      [attr.aria-describedby]="helpId"
+      [value]="draft()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (paste)="onPaste($event)"
+      (blur)="store().stopTyping()"
+    ></textarea>
+  }
+
+  <button
+    type="button"
+    class="mb-0.5 grid size-10 shrink-0 touch-none select-none place-items-center rounded-full shadow-xs transition-[background-color,transform,opacity] duration-150 active:scale-95"
+    [class]="
+      micMode() && !isRecording()
+        ? 'bg-surface-subtle text-fg-muted hover:bg-surface-hover hover:text-fg'
+        : 'bg-accent text-accent-fg hover:bg-accent-hover'
+    "
+    [class.opacity-50]="!micMode() && !canSend()"
+    [attr.aria-label]="
+      isRecording() ? 'Send voice message' : micMode() ? 'Record voice message' : 'Send message'
+    "
+    [attr.aria-disabled]="!micMode() && !canSend() ? 'true' : null"
+    (pointerdown)="onActionPointerDown($event)"
+    (pointermove)="onActionPointerMove($event)"
+    (pointerup)="onActionPointerUp($event)"
+    (pointercancel)="onActionPointerCancel()"
+    (click)="onActionClick()"
+  >
+    @if (micMode() && !isRecording()) {
+      <svg lucideMic [size]="18" />
+    } @else {
+      <svg lucideSendHorizontal [size]="18" class="animate-scale-in" />
+    }
+  </button>
+</div>
+
+<div [id]="helpId" class="mt-1.5 flex min-h-4 items-center justify-between gap-3 px-1">
+  <p class="hidden text-xs text-fg-subtle sm:block">
+    @if (isRecording()) {
+      Release or press send to share · Esc to cancel
+    } @else if (overLimit()) {
+      <span class="text-danger-text">Shorten your message to send it</span>
+    } @else {
+      Enter to send · Shift + Enter for a new line
+    }
+  </p>
+  <span class="flex-1 sm:hidden"></span>
+  @if (showCounter() && !isRecording()) {
+    <lc-char-counter [count]="length()" [max]="limit()" />
+  }
+</div>

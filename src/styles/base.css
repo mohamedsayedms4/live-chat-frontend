@@ -1,0 +1,70 @@
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-base text-fg antialiased;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+
+  [data-theme] {
+    @apply text-fg;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-[-0.015em] text-fg;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--lc-accent) 24%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lc-accent);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--lc-border-strong) transparent;
+  }
+}
+
+@layer components {
+  .lc-shimmer {
+    background-image: linear-gradient(
+      90deg,
+      var(--lc-skeleton) 0%,
+      var(--lc-skeleton-highlight) 50%,
+      var(--lc-skeleton) 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  .lc-dialog-backdrop {
+    background: var(--lc-backdrop);
+    backdrop-filter: blur(2px);
+  }
+
+  .lc-dialog-panel {
+    @apply animate-scale-in;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
